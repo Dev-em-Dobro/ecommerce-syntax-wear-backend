@@ -3,10 +3,12 @@ import { listProducts, getProduct, create, update, remove } from '../controllers
 import { authenticate, requireAdmin } from '../middlewares/auth.middleware';
 
 export default async function productsRoutes(fastify: FastifyInstance) {
-  // Rotas públicas
+  fastify.addHook('onRequest', authenticate);
+
   fastify.get('/', {
     schema: {
       tags: ['products'],
+      security: [{ bearerAuth: [] }],
       description: 'Listar produtos com filtros e paginação',
       querystring: {
         type: 'object',
@@ -58,6 +60,13 @@ export default async function productsRoutes(fastify: FastifyInstance) {
             },
           },
         },
+        401: {
+          description: 'Não autenticado',
+          type: 'object',
+          properties: {
+            error: { type: 'string' },
+          },
+        },
       },
     },
   }, listProducts);
@@ -66,6 +75,7 @@ export default async function productsRoutes(fastify: FastifyInstance) {
     schema: {
       tags: ['products'],
       description: 'Buscar produto por ID',
+      security: [{ bearerAuth: [] }],
       params: {
         type: 'object',
         properties: {
@@ -98,11 +108,18 @@ export default async function productsRoutes(fastify: FastifyInstance) {
             error: { type: 'string' },
           },
         },
+        401: {
+          description: 'Não autenticado',
+          type: 'object',
+          properties: {
+            error: { type: 'string' },
+          },
+        },
       },
     },
   }, getProduct);
 
-  // Rotas protegidas (admin)
+  // Rotas protegidas (admin apenas)
   fastify.post(
     '/',
     {
