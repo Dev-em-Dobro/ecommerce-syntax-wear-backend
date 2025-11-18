@@ -4,7 +4,7 @@
   "description": "Backend RESTful para e-commerce Syntax Wear",
   "main": "dist/app.js",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx watch src/app.ts",
     "build": "tsc",
     "start": "node dist/app.js",
     "prisma:generate": "prisma generate",

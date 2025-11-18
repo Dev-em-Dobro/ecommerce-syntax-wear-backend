@@ -14,6 +14,8 @@ import categoriesRoutes from './routes/categories.routes';
 import productsRoutes from './routes/products.routes';
 import ordersRoutes from './routes/orders.routes';
 
+const PORT = parseInt(process.env.PORT || '3000', 10);
+
 const app = Fastify({
   logger: true,
 });
@@ -187,5 +189,10 @@ app.get('/uploads/*', async (request, reply) => {
   }
 });
 
-export default app;
-
+app.listen({ port: PORT }, function (err, address) {
+  if (err) {
+    app.log.error(err)
+    process.exit(1)
+  }
+  // Server is now listening on ${address}
+})
